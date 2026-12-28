@@ -1,0 +1,28 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "oqim-ledger"
+version = "0.1.0"
+description = "A small double-entry ledger on PostgreSQL: balanced, append-only, safe to retry."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = ["psycopg[binary]>=3.2"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "hypothesis>=6", "ruff>=0.8", "mypy>=1.13"]
+
+[tool.ruff]
+line-length = 110
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.pytest.ini_options]
+addopts = "-q --doctest-modules"
+testpaths = ["src", "tests"]
+
+[tool.mypy]
+strict = true
+files = ["src"]
